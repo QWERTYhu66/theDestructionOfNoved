@@ -1,76 +1,44 @@
-class rooms():
-    def __init__(self,items,description,obstacles,connected_rooms,noveds_qty):
-        self.items = items
-        self.description = description
-        self.obstacles = obstacles
-        self.connected_rooms = connected_rooms
-        self.noveds_qty = noveds_qty
-        
-class cafeteria(rooms):
+class rooms:
+    connected_rooms = ()
 
-    items = []
-    connected_rooms = ['rec_room','waiting_hall']
-    obstacles = []
-    noveds_qty = []
-    description = ""
+    def __init__(self, items=None, description="", obstacles=None,connected_rooms=None, noveds_qty=None):
+        self.items = [] if items is None else list(items)
+        self.description = description
+        self.obstacles = [] if obstacles is None else list(obstacles)
+        self.connected_rooms = list(type(self).connected_rooms if connected_rooms is None else connected_rooms)
+        self.noveds_qty = 0 if noveds_qty is None else noveds_qty
+
+
+class cafeteria(rooms):
+    connected_rooms = ('rec_room', 'waiting_hall')
+
 
 class rec_room(rooms):
+    connected_rooms = ('cafeteria',)
 
-    items = []
-    connected_rooms = ['cafeteria']
-    obstacles = []
-    noveds_qty = []
-    description = ""
 
-class waiting_hall('rooms'):
+class waiting_hall(rooms):
+    connected_rooms = ('staircase', 'outside')
 
-    items = []
-    connected_rooms = ['staircase','outside']
-    obstacles = []
-    noveds_qty = []
-    description = ""
 
 class outside(rooms):
-
-    items = []
-    connected_rooms = ['waiting_hall']
-    obstacles=[]
-    noveds_qty=[]
-    description = ""
+    connected_rooms = ('waiting_hall',)
 
 
 class ward(rooms):
-    items = []
-    connected_rooms = ['office','experiment_room']
-    obstacles = []
-    noveds_qty = []
-    description = ""
+    connected_rooms = ('office', 'experiment_room')
 
 
 class office(rooms):
-    items = []
-    connected_rooms = ['ward','archive']
-    obstacles = []
-    noveds_qty = []
-    description = ""
+    connected_rooms = ('ward', 'archive')
 
-class ward(rooms):
-    items = []
-    connected_rooms = ['office']
-    obstacles = []
-    noveds_qty = []
-    description = ""
 
 class experiment_room(rooms):
-    items = []
-    connected_rooms = ['ward']
-    obstacles = []
-    noveds_qty = []
-    description = ""
+    connected_rooms = ('ward',)
+
 
 class archive(rooms):
-    items = []
-    connected_rooms = ['office']
-    obstacles = []
-    noveds_qty = []
-    description = ""
+    connected_rooms = ('office',)
+
+class staircase(rooms):
+    connected_rooms = ('waiting_hall',)
