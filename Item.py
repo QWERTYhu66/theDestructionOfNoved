@@ -63,11 +63,7 @@ class Item:
 # ]
 
 
-# Example: use the axe
-axe = items[4]
-properties = axe.use_item("axe")
-print(properties)
-
-
-
-    
+# # Example: use the axe
+# axe = items[4]
+# properties = axe.use_item("axe")
+# print(properties)
