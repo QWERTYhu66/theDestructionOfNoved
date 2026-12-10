@@ -4,24 +4,33 @@ class Item:
         self._description = description
         self._properties = properties
         self._itemType = self._properties.get("type")
+        default_uses = 1 if self._itemType == "consumable" else None
+        self._uses = self._properties.get("uses", default_uses)
 
     def get_name(self):
         return self._name
 
     def get_description(self):
-        return self._description
+        return f"{self._description} {self._properties}"
 
     def get_properties(self):
         return self._properties
 
-    def use_item(self, item_name):
-        if self._name.lower() == item_name.lower():
-            print(f"You used the {self._name}.")
-            print(f"Description: {self._description}")
-            return self._properties
+    def get_uses(self):
+        return self._uses
 
-        print(f"You don't have an item called {item_name}.")
-        return None
+    def is_used_up(self):
+        return self._uses is not None and self._uses <= 0
+
+    def use_item(self):
+        if self.is_used_up():
+            print(f"The {self._name} is used up.")
+            return None
+
+        print(f"You used the {self._name}.")
+        if self._uses is not None:
+            self._uses -= 1
+        return self._properties
 
     def __str__(self):
         return f"This item is {self._name}. It is a {self._itemType}."
@@ -86,8 +95,8 @@ items = {
     "Patient files": patient_files,
 }
 
-# Example: use the axe
-axe = Item("Axe", "Is an axe.", {"type": "weapon", "damage": 20})
-properties = axe.use_item("axe")
-print(properties)
-print(axe)
+# # Example: use the axe
+# axe = Item("Axe", "Is an axe.", {"type": "weapon", "damage": 20})
+# properties = axe.use_item()
+# print(properties)
+# print(axe)
