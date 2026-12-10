@@ -64,7 +64,6 @@ class Game:
         return item.get_description()
 
     def find_item(self, item_name):
-        """Return the item in the inventory with this name, or None."""
         for item in self.inventory:
             if item.get_name().lower() == item_name.lower():
                 return item
@@ -80,12 +79,10 @@ class Game:
         if properties is None:
             return None
 
-        # Apply the item's effect
         if "healing" in properties:
             self._health += properties["healing"]
             print(f"You healed {properties['healing']} health. Health is now {self._health}.")
 
-        # Destroy the item once it is used up
         if item.is_used_up():
             self.inventory.remove(item)
             self._item_count -= 1
