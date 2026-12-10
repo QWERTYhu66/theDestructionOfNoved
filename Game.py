@@ -1,3 +1,5 @@
+import random
+
 from Item import Item, items
 from Player import Player
 import Room
@@ -44,12 +46,8 @@ def create_rooms():
 
 
 class Game:
-    def __init__(self, health: float, self_confidence: float, item_count: int, strength: float, skills: str):
-        self._health = health
-        self._self_confidence = self_confidence
-        self._item_count = item_count
-        self._strength = strength
-        self._skills = skills
+    def __init__(self):
+        self._health = 100
         self.rooms = create_rooms()
         self.current_room = self.rooms["cafeteria"]
         self.inventory = []
@@ -85,7 +83,8 @@ class Game:
 
         if item.is_used_up():
             self.inventory.remove(item)
-            self._item_count -= 1
             print(f"The {item.get_name()} is gone.")
 
         return properties
+
+new_game = Game()
