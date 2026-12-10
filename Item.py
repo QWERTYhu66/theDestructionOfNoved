@@ -3,6 +3,7 @@ class Item:
         self._name = name
         self._description = description
         self._properties = properties
+        self._itemType = self._properties.get("type")
 
     def get_name(self):
         return self._name
@@ -23,47 +24,70 @@ class Item:
         return None
 
     def __str__(self):
-        return f"This item is {self._name}"
+        return f"This item is {self._name}. It is a {self._itemType}."
 
 
-# Print("each item should be invidivdually classfied like axe = Item(...)")
-# items = [
-#     # Consumables/item list 
-#     Item("Water", "Restores a small amount of health.",
-#          {"type": "consumable", "healing": 10}),
+# Consumables
+water = Item(
+    "Water", "Restores a small amount of health.",
+    {"type": "consumable", "healing": 10}
+)
+band_aids = Item(
+    "Band-aids", "Restores some health.",
+    {"type": "consumable", "healing": 25},
+)
+vending_machine_chips = Item(
+    "Vending machine chips", "Restores a small amount of health.",
+    {"type": "consumable", "healing": 10},
+)
+bread = Item(
+    "Bread", "Restores some health.",
+    {"type": "consumable", "healing": 15},
+)
 
-#     Item("Band-aids", "Restores some health.",
-#          {"type": "consumable", "healing": 25}),
+# Weapons
+axe = Item(
+    "Axe", "A heavy weapon that deals strong damage.",
+    {"type": "weapon", "damage": 30},
+)
+kitchen_knife = Item(
+    "Kitchen knife", "A small weapon that deals damage.",
+    {"type": "weapon", "damage": 20},
+)
+hammer = Item(
+    "Hammer", "A heavy tool that can be used as a weapon.",
+    {"type": "weapon", "damage": 25},
+)
 
-#     Item("Vending machine chips", "Restores a small amount of health.",
-#          {"type": "consumable", "healing": 10}),
+# Other items
+key = Item(
+    "Key", "A key that can unlock a locked door.",
+    {"type": "other", "unlocks": "locked door"},
+)
+junk_trash = Item(
+    "Junk/trash", "Discarded rubbish with no known use.",
+    {"type": "other", "useful": False},
+)
+patient_files = Item(
+    "Patient files", "Files that may reveal clues about your memory.",
+    {"type": "other", "reveals_clue": True},
+)
 
-#     Item("Bread", "Restores some health.",
-#          {"type": "consumable", "healing": 15}),
+items = {
+    "Water": water,
+    "Band-aids": band_aids,
+    "Vending machine chips": vending_machine_chips,
+    "Bread": bread,
+    "Axe": axe,
+    "Kitchen knife": kitchen_knife,
+    "Hammer": hammer,
+    "Key": key,
+    "Junk": junk_trash,
+    "Patient files": patient_files,
+}
 
-#     # Weapons
-#     Item("Axe", "A heavy weapon that deals strong damage.",
-#          {"type": "weapon", "damage": 30}),
-
-#     Item("Kitchen knife", "A small weapon that deals damage.",
-#          {"type": "weapon", "damage": 20}),
-
-#     Item("Hammer", "A heavy tool that can be used as a weapon.",
-#          {"type": "weapon", "damage": 25}),
-
-#     # Other items
-#     Item("Key", "A key that can unlock a locked door.",
-#          {"type": "other", "unlocks": "locked door"}),
-
-#     Item("Junk/trash", "Discarded rubbish with no known use.",
-#          {"type": "other", "useful": False}),
-
-#     Item("Patient files", "Files that may reveal clues about your memory.",
-#          {"type": "other", "reveals_clue": True})
-# ]
-
-
-# # Example: use the axe
-# axe = items[4]
-# properties = axe.use_item("axe")
-# print(properties)
+# Example: use the axe
+axe = Item("Axe", "Is an axe.", {"type": "weapon", "damage": 20})
+properties = axe.use_item("axe")
+print(properties)
+print(axe)
